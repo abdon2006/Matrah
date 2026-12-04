@@ -2,7 +2,10 @@
   "name": "matrah-reel",
   "version": "1.0.0",
   "description": "MATRAH — ليه مبنتحركش؟ / The Weight of Starting — vertical Remotion film",
-  "repository": {},
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/abdon2006/Matrah.git"
+  },
   "license": "UNLICENSED",
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"

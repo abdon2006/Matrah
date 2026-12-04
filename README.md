@@ -7,6 +7,7 @@ psychology, self-awareness and everyday human experience.
 - **Bio:** مساحة نفهم فيها نفسنا.
 - **Current film:** «ليه مبنتحركش؟» — *The Weight of Starting*
 - **Format:** 1080×1920 · 30 fps · 1350 frames · 45 seconds · Egyptian Arabic
+- **Repository:** https://github.com/abdon2006/Matrah
 
 > **Status:** preparation. The working cinematic baseline is preserved, the
 > project is documented, and the new **Editorial Motion Graphics** direction
@@ -44,6 +45,8 @@ without guessing.
 ## Installation
 
 ```bash
+git clone https://github.com/abdon2006/Matrah.git
+cd Matrah
 npm install
 ```
 
