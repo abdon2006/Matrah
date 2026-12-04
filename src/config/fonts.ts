@@ -1,5 +1,12 @@
 /**
- * Local IBM Plex Sans Arabic — the MATRAH Arabic typeface.
+ * TEMPORARY BASELINE — IBM Plex Sans Arabic.
+ *
+ * MATRAH's approved typography is Foda Naskh (headings) and FS Albert Arabic
+ * (body). Those files have not been supplied yet, so this loader remains in
+ * place to keep the project renderable. Do not present Plex as the final
+ * brand face. Replace this loader once the approved fonts and their
+ * redistribution terms are confirmed. See docs/ASSET_MANIFEST.md.
+ *
  * Files live in public/assets/fonts and are loaded with @remotion/fonts so
  * renders wait for the correct typeface before drawing the first frame.
  */

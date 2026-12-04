@@ -1,6 +1,7 @@
 {
   "project": "MATRAH — ليه مبنتحركش؟ (The Weight of Starting)",
   "composition": "MatrahReel",
+  "status": "preparation — cinematic baseline preserved; motion-graphics system not implemented",
   "format": {
     "width": 1080,
     "height": 1920,
@@ -9,67 +10,92 @@
     "durationSeconds": 45,
     "aspectRatio": "9:16"
   },
+  "typography": {
+    "heading": {
+      "family": "Foda Naskh",
+      "status": "missing",
+      "licensing": "restricted — commercial; redistribution not confirmed",
+      "location": "public/assets/fonts/"
+    },
+    "body": {
+      "family": "FS Albert Arabic",
+      "status": "missing",
+      "licensing": "restricted — commercial; redistribution not confirmed",
+      "location": "public/assets/fonts/"
+    },
+    "temporaryBaseline": {
+      "family": "IBM Plex Sans Arabic",
+      "status": "present",
+      "weights": [200, 300, 400, 500, 600, 700],
+      "licensing": "SIL OFL 1.1",
+      "licenceFile": "public/assets/fonts/OFL.txt",
+      "location": "public/assets/fonts/"
+    }
+  },
+  "reference": {
+    "status": "local-only",
+    "path": "reference/sample-video.mp4",
+    "durationSeconds": 79.17,
+    "width": 720,
+    "height": 1280,
+    "fps": 30,
+    "licensing": "third-party; do not redistribute",
+    "analysis": "docs/REFERENCE_ANALYSIS.md"
+  },
   "images": [
     {
       "scene": "scene-01",
-      "status": "missing",
+      "status": "retired-baseline",
       "path": "public/assets/images/scene-01-the-stillness.jpg",
-      "requiredName": "scene-01-the-stillness.jpg",
       "description": "Young man motionless at his desk, open laptop, notebook and pen. Wide, cold, low-key."
     },
     {
       "scene": "scene-02",
-      "status": "missing",
+      "status": "retired-baseline",
       "path": "public/assets/images/scene-02-the-thoughts.jpg",
-      "requiredName": "scene-02-the-thoughts.jpg",
       "description": "Close-up; eyes between laptop and notebook; hand hesitates near the pen. Cold, shallow focus."
     },
     {
       "scene": "scene-03",
-      "status": "missing",
+      "status": "retired-baseline",
       "path": "public/assets/images/scene-03-overwhelmed.jpg",
-      "requiredName": "scene-03-overwhelmed.jpg",
-      "description": "Overhead desk with scattered notes, unfinished tasks, laptop and books; man at edge of frame."
+      "description": "Overhead desk with scattered notes, unfinished tasks, laptop and books."
     },
     {
       "scene": "scene-04",
-      "status": "missing",
+      "status": "retired-baseline",
       "path": "public/assets/images/scene-04-the-realization.jpg",
-      "requiredName": "scene-04-the-realization.jpg",
       "description": "Side profile leaning back from the desk as warm light begins to enter."
     },
     {
       "scene": "scene-05",
-      "status": "missing",
+      "status": "retired-baseline",
       "path": "public/assets/images/scene-05-the-weight.jpg",
-      "requiredName": "scene-05-the-weight.jpg",
-      "description": "Close-up of hands quietly closing the laptop, then a natural breath. Muted warm."
+      "description": "Close-up of hands quietly closing the laptop, then a natural breath."
     },
     {
       "scene": "scene-06",
-      "status": "missing",
+      "status": "retired-baseline",
       "path": "public/assets/images/scene-06-one-small-step.jpg",
-      "requiredName": "scene-06-one-small-step.jpg",
-      "description": "Close-up of notebook opening; one small task written on a clean page. Soft warm light."
+      "description": "Close-up of notebook opening; one small task written on a clean page."
     },
     {
       "scene": "scene-07",
-      "status": "missing",
+      "status": "retired-baseline",
       "path": "public/assets/images/scene-07-moving-again.jpg",
-      "requiredName": "scene-07-moving-again.jpg",
-      "description": "Over-the-shoulder side angle; man returns, opens laptop and works calmly. Warm, realistic."
+      "description": "Over-the-shoulder side angle; man returns, opens laptop and works calmly."
     },
     {
       "scene": "scene-08",
-      "status": "missing",
+      "status": "retired-baseline",
       "path": "public/assets/images/scene-08-the-ending.jpg",
-      "requiredName": "scene-08-the-ending.jpg",
-      "description": "Wide from behind; man works quietly near a window with warm daylight; camera settles."
+      "description": "Wide from behind; man works quietly near a window with warm daylight."
     }
   ],
   "audio": {
     "voiceover": {
       "status": "missing",
+      "privacy": "private recording; excluded from Git",
       "mode": "segments",
       "master": "public/assets/audio/voiceover/voiceover-ar.mp3",
       "segments": [
@@ -188,10 +214,11 @@
       }
     ]
   },
-  "fonts": {
-    "status": "present",
-    "family": "IBM Plex Sans Arabic",
-    "directory": "public/assets/fonts",
-    "weights": [200, 300, 400, 500, 600, 700]
+  "palette": {
+    "terracotta": "#B85C38",
+    "antiqueCream": "#F9F6F0",
+    "warmCharcoal": "#2C2A29",
+    "softEarth": "#D4A373",
+    "ratio": "pending approval"
   }
 }

@@ -22,6 +22,8 @@ export const theme = {
     creamFaint: 'rgba(249, 246, 240, 0.10)',
   },
   fonts: {
+    // Temporary baseline. Approved: Foda Naskh (headings) + FS Albert Arabic
+    // (body). See docs/ASSET_MANIFEST.md before changing this.
     arabicFamily: 'IBM Plex Sans Arabic',
     arabic:
       '"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif',

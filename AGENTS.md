@@ -1,117 +1,274 @@
-# MATRAH — Agent & Production Rules
+# MATRAH Reels — Agent & Production Rules
 
-This file is the working contract for anyone — human or agent — editing this
-Remotion project. Read it before changing the video.
+This file is the working contract for any developer or AI agent editing this
+repository. Read it before changing anything.
 
-## Brand identity
+## Read order for a new session
 
-MATRAH is a calm, thoughtful Arabic youth content brand.
+1. `AGENTS.md` (this file)
+2. `docs/PROJECT_CONTEXT.md`
+3. `docs/DECISIONS.md`
+4. `docs/BRAND_GUIDELINES.md`
+5. `docs/CONTENT_SCRIPT.md`
+6. `docs/REFERENCE_ANALYSIS.md`
+7. `docs/MOTION_SYSTEM.md`
+8. `docs/ASSET_MANIFEST.md`
+
+The repository documentation is the source of truth. Do not rely on chat
+history or an AI tool's private memory as the only record of a decision.
+
+---
+
+## 1. Project identity
+
+**مَطرح (MATRAH)** is an Arabic youth content brand about psychology,
+self-awareness, human behaviour, emotions, everyday experiences, burnout,
+setbacks, self-understanding and personal growth.
 
 - Tagline: **حكايتنا واحدة**
 - Bio: **مساحة نفهم فيها نفسنا.**
-- Video: **ليه مبنتحركش؟** — “The Weight of Starting”
-- Format: vertical 9:16, 1080×1920, 30fps, 1350 frames, 45 seconds.
-- Language: Egyptian Arabic.
-- Visual direction: cinematic realism.
+- Language: **Egyptian Arabic**
+- Audience: Arabic-speaking youth
+- Current film: **«ليه مبنتحركش؟»** — *The Weight of Starting*
+- Format: vertical 9:16, 1080×1920, 30 fps, 1350 frames, 45 seconds
 
-## Voice
+### Voice
 
-- Egyptian Arabic, intimate, warm and thoughtful.
-- A friend, never a lecturer.
-- Balanced depth; quiet realistic hope.
-- Never preachy, exaggerated or hype-motivational.
-- The approved voiceover is locked. Do not rewrite, shorten or “improve” it.
-- Never synthesise or invent a voiceover recording.
+- A friend, never a lecturer or therapist.
+- Intimate, warm, thoughtful and human.
+- Balanced depth; no preaching, hype or artificial positivity.
+- Start from a real feeling, offer another perspective, end with realistic,
+  quiet hope.
+- The approved voiceover script is locked. Never rewrite, shorten or
+  "improve" it without explicit approval.
 
-## Visual identity
+---
 
-- Cinematic realism only. Do not present CSS shapes, gradients or synthetic
-  imagery as final cinematic photography.
-- Terracotta: `#B85C38`
-- Antique Cream: `#F9F6F0`
-- Warm Charcoal: `#2C2A29`
-- Soft Earth: `#D4A373`
-- Arabic font: IBM Plex Sans Arabic (local files in `public/assets/fonts`).
-- Cold lighting for anxiety and conflict.
-- Warm lighting for hope and resolution.
+## 2. Official visual direction
 
-## Character continuity — locked
+The current direction is **Editorial Motion Graphics / Structured Visual
+Storytelling**.
 
-The same young college-age Egyptian man appears in every scene:
+Ideas are communicated through:
 
-- dark, tousled curly hair;
-- muted olive-green crewneck;
-- light cream trousers;
-- off-white sneakers;
-- calm, mature, gentle presence.
+- typography and text hierarchy;
+- cards and panels;
+- screen divisions and split layouts;
+- diagrams and connected elements;
+- progressive disclosure of information;
+- meaningful, restrained motion;
+- transitions between compositions.
 
-Never change his face identity, hair, clothing, room layout, desk design or
-main props between shots. Image assets are the source of realism.
+The previous cinematic direction — recurring character, cinematic
+environments, camera moves and realistic lighting — is **retired for the
+current production system**. Do not reintroduce a character or cinematic
+footage unless the owner explicitly reverses this decision in
+`docs/DECISIONS.md`.
 
-## Cinematography
+The film's idea, not decorative footage, must carry the visual interest.
 
-- Wide shots for isolation.
-- Close-ups for emotion.
-- POV and over-the-shoulder shots where the storyboard specifies them.
-- Slow camera movement; natural, believable character motion.
-- No unnecessary transitions or visual effects.
-- Simple hard cuts between scenes; only the final fade into Antique Cream.
+### Visual character
 
-## Audio
+- Minimal, editorial, thoughtful, human, calm, modern, organised.
+- One clear idea per composition.
+- Generous spacing and a readable hierarchy at phone size.
+- Motion must explain, not decorate.
+- Do not copy the reference video's colours, typography, branding, subject or
+  creator identity.
 
-- Three separate beds only:
-  1. the creator's real human voiceover;
-  2. subtle ambient room tone;
-  3. subtle diegetic SFX.
-- No background music.
-- Never synthesise or invent voiceover.
-- All audio is disabled in `src/config/audio.ts` until files are delivered.
-- Missing files must never produce a broken path or a failed render.
+---
 
-## Text
+## 3. Official typography
 
-- Short Arabic phrases only.
-- Never display full subtitles unless explicitly requested.
-- Do not add on-screen voiceover text. The only final on-screen copy is the
-  approved end card.
-- Respect RTL typography. Use the shared `ArabicText` component.
+Latest approved decision, superseding all earlier font decisions:
+
+| Role | Typeface |
+| --- | --- |
+| Headings, main statements, highlighted words, section titles | **Foda Naskh** |
+| Body, explanation, supporting text, labels, descriptions | **FS Albert Arabic** |
+
+**Implementation status: pending.** The font files have not been supplied to
+the repository. Do not silently substitute IBM Plex Sans Arabic or another
+face. The existing IBM Plex Sans Arabic loader is a temporary baseline only
+and must be replaced once Foda Naskh and FS Albert Arabic are delivered and
+their redistribution terms are confirmed.
+
+Rules:
+
+- Load fonts locally from `public/assets/fonts/`; never use a remote CDN.
+- Verify Arabic shaping, RTL direction and legibility at 1080×1920.
 - Never letter-space or uppercase Arabic.
-- Animate words or blocks, never individual Arabic letters.
+- Animate words, lines or blocks — never individual Arabic letters.
+- Use the shared `ArabicText` component for RTL text.
+- Do not commit restricted font files to the public repository.
 
-## Development rules
+See `public/assets/fonts/README.md` and `docs/ASSET_MANIFEST.md`.
 
-- Remotion 4.0.548, React 19 and TypeScript. Use APIs supported by this version.
+---
+
+## 4. Colour palette
+
+Established brand colours:
+
+| Token | Hex |
+| --- | --- |
+| Terracotta | `#B85C38` |
+| Antique Cream | `#F9F6F0` |
+| Warm Charcoal | `#2C2A29` |
+| Soft Earth | `#D4A373` |
+
+The final distribution and proportions across layouts are **not approved
+yet**. Do not invent a fixed ratio or impose an unapproved palette system.
+Use the brand colours for exploration and record the approved ratio in
+`docs/DECISIONS.md` before implementation.
+
+---
+
+## 5. Audio direction
+
+Three beds only:
+
+1. The creator's real human voiceover (Egyptian Arabic, intimate, unhurried).
+2. Subtle ambient room tone.
+3. Minimal diegetic / interface sound effects.
+
+- **No background music.**
+- **Never synthesise or invent voiceover.**
+- Sound supports the narrative; it never overpowers the voice.
+- All audio slots are disabled until files are delivered. Missing files must
+  be skipped safely, never referenced as broken paths.
+
+---
+
+## 6. Technical rules
+
+- Remotion **4.0.548**, React **19.3.1**, TypeScript **5.9.3**.
+- Composition ID: `MatrahReel`.
+- 1080×1920, 30 fps, exactly **1350 frames** (45.00 s).
+- All scene boundaries and durations live in `src/config/scenes.ts`. Never
+  retype a start frame or duration in a scene, camera, audio or motion
+  component.
+- Animation is frame-based and deterministic: `useCurrentFrame()` +
+  `interpolate()` / `Easing`. No `Math.random()`, CSS transitions, CSS
+  keyframes or browser clocks.
 - Keep every scene in its own component under `src/scenes/`.
-- Keep **all scene boundaries and durations** in `src/config/scenes.ts`.
-  Never retype a start frame or duration in a scene, camera or audio component.
-- Use frame-based deterministic animation via `useCurrentFrame()` +
-  `interpolate()`. No random values, CSS transitions/keyframes or clocks.
-- Reuse `SceneWrapper`, `CameraMovement`, `ArabicText`, `LightingGrade`,
-  `CinematicPlate`, `FadeToColor`, `SoundLayer` and `EndCard`.
-- Keep assets inside `public/assets`.
-- Never use fake image paths or broken external URLs.
-- Never silently replace missing cinematic assets with unrelated stock images.
+- Keep reusable primitives under `src/components/`.
+- Keep design tokens in `src/config/theme.ts`. Never hard-code brand colours
+  inside scenes.
+- Use local assets from `public/assets/`. Never use fake paths or broken
+  external URLs.
+- Gate optional media through `hasStaticAsset()` so missing files never break
+  a preview or render.
+- Preserve RTL typography and phone-size legibility.
 - Keep the project renderable throughout development.
+- `npm run check` must pass before hand-off.
 
-## Placeholder contract
+### Composition and timing
 
-Until approved stills are delivered, `CinematicPlate` shows a clearly labelled
-production slate, never a fake photograph. It auto-detects files listed in
-`src/config/scenes.ts` through `hasStaticAsset()`.
+The existing 45-second composition is the baseline. Preserve its duration,
+frame rate and resolution unless a change is explicitly approved and recorded
+in `docs/DECISIONS.md`.
 
-To replace a slate, drop the correctly named file into `public/assets/images/`
-and refresh Studio. No code change is needed. See `docs/ASSET_MANIFEST.md`.
+Current scene windows:
 
-Voiceover/ambient/SFX slots are similarly skipped when files are missing.
+| # | Scene | Frames | Time |
+| --- | --- | --- | --- |
+| 01 | The Stillness | 150 | 0:00–0:05 |
+| 02 | The Thoughts | 180 | 0:05–0:11 |
+| 03 | Overwhelmed | 180 | 0:11–0:17 |
+| 04 | The Realization | 180 | 0:17–0:23 |
+| 05 | The Weight | 180 | 0:23–0:29 |
+| 06 | One Small Step | 180 | 0:29–0:35 |
+| 07 | Moving Again | 180 | 0:35–0:41 |
+| 08 | The Ending | 120 | 0:41–0:45 |
 
-## Quality control before hand-off
+---
 
-- `npm run check` passes (TypeScript + ESLint).
-- `npx remotion compositions` lists `MatrahReel`.
-- Total duration is exactly 1350 frames.
-- Scene boundaries match the approved storyboard.
-- All referenced assets either exist or are intentionally skipped/placeholder.
-- Arabic text renders RTL and is legible at 1080×1920.
-- Preview the composition in Remotion Studio.
-- Do not claim a render succeeded unless the output file exists.
+## 7. Coding conventions
+
+- TypeScript strict mode; no `any` unless unavoidable and justified.
+- Functional components with explicit prop types.
+- Small, focused files; one responsibility per component.
+- Prefer composition over configuration flags.
+- Reuse `SceneWrapper`, `ArabicText`, `FadeToColor`, `SoundLayer` and the
+  shared animation utilities where appropriate.
+- Keep Arabic strings in content/config modules, not scattered through JSX.
+- Comments explain intent, not syntax.
+- Run `npm run check` and verify in Remotion Studio after every meaningful
+  change.
+
+---
+
+## 8. Prohibited
+
+- Do not change the brand identity, voice or approved script.
+- Do not invent a new content direction, character or visual system.
+- Do not copy the reference video's appearance or content.
+- Do not add background music or synthetic voiceover.
+- Do not display full subtitles unless explicitly requested.
+- Do not add on-screen voiceover text; on-screen copy is deliberate and
+  approved.
+- Do not publish restricted fonts, private recordings, the reference video or
+  any third-party asset without permission.
+- Do not commit secrets, tokens, `.env` files or personal credentials.
 - Do not render the final MP4 before creative review and final assets.
+- Do not claim something works without testing it.
+- Do not delete valuable previous work without preserving it in Git.
+
+---
+
+## 9. How to work
+
+Follow the production stages:
+
+1. Repository audit (read-only).
+2. Reference analysis.
+3. Visual system proposal.
+4. Motion system proposal.
+5. Storyboard and scene planning.
+6. Remotion implementation.
+7. Preview and iteration.
+8. Audio integration.
+9. Final rendering.
+
+At each major stage:
+
+1. Explain what was discovered or proposed.
+2. Present the decisions.
+3. Wait for owner approval before the next major stage.
+4. Implement only what was approved.
+5. Verify the result before reporting completion.
+
+Do not make major creative decisions independently.
+
+---
+
+## 10. Decision and memory protocol
+
+When a meaningful decision is made or a technical issue is solved:
+
+1. Record it in `docs/DECISIONS.md` with date, reason, status and constraints.
+2. Update `AGENTS.md` if it changes permanent project rules.
+3. Update the relevant document (`BRAND_GUIDELINES`, `MOTION_SYSTEM`,
+   `ASSET_MANIFEST`, `README`).
+4. Avoid duplicating conflicting instructions across documents; link instead.
+
+Status values: **Approved**, **Pending**, **Rejected**, **Superseded**.
+
+Never mark an unapproved proposal as approved.
+
+---
+
+## 11. Public repository rules
+
+This repository is public. Before committing:
+
+- Confirm no secrets, tokens, `.env` files or private recordings are staged.
+- Confirm no restricted fonts or third-party media are staged.
+- Confirm `reference/` is ignored.
+- Confirm the reference video is not in Git history.
+- Review `git status` and the staged diff.
+- Keep `node_modules/`, `out/`, build caches and local tooling out of Git.
+
+The reference video is for local analysis only and must stay at
+`reference/sample-video.mp4` (ignored).
