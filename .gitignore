@@ -1,7 +1,39 @@
-node_modules
-dist
-.DS_Store
-.env
+# Dependencies
+node_modules/
 
-# Ignore the output video from Git but not videos you import into src/.
-out
+# Build and render output
+dist/
+build/
+out/
+.remotion/
+*.log
+
+# Local environment
+.env
+.env.*
+!.env.example
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# External reference video — third-party, local analysis only.
+# Never publish this file without explicit redistribution permission.
+reference/
+
+# Local AI tooling and vendored skill files (not part of the project)
+.agents/
+.claude/
+skills-lock.json
+
+# Private voiceover recordings. Keep the folder, not the recordings.
+public/assets/audio/voiceover/*
+!public/assets/audio/voiceover/.gitkeep
+
+# Commercial / restricted fonts.
+# These may NOT be redistributed without a licence that allows it.
+# See public/assets/fonts/README.md for the local setup.
+public/assets/fonts/FodaNaskh*
+public/assets/fonts/FSAlbert*

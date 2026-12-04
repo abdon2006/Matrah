@@ -1,0 +1,197 @@
+{
+  "project": "MATRAH — ليه مبنتحركش؟ (The Weight of Starting)",
+  "composition": "MatrahReel",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 1350,
+    "durationSeconds": 45,
+    "aspectRatio": "9:16"
+  },
+  "images": [
+    {
+      "scene": "scene-01",
+      "status": "missing",
+      "path": "public/assets/images/scene-01-the-stillness.jpg",
+      "requiredName": "scene-01-the-stillness.jpg",
+      "description": "Young man motionless at his desk, open laptop, notebook and pen. Wide, cold, low-key."
+    },
+    {
+      "scene": "scene-02",
+      "status": "missing",
+      "path": "public/assets/images/scene-02-the-thoughts.jpg",
+      "requiredName": "scene-02-the-thoughts.jpg",
+      "description": "Close-up; eyes between laptop and notebook; hand hesitates near the pen. Cold, shallow focus."
+    },
+    {
+      "scene": "scene-03",
+      "status": "missing",
+      "path": "public/assets/images/scene-03-overwhelmed.jpg",
+      "requiredName": "scene-03-overwhelmed.jpg",
+      "description": "Overhead desk with scattered notes, unfinished tasks, laptop and books; man at edge of frame."
+    },
+    {
+      "scene": "scene-04",
+      "status": "missing",
+      "path": "public/assets/images/scene-04-the-realization.jpg",
+      "requiredName": "scene-04-the-realization.jpg",
+      "description": "Side profile leaning back from the desk as warm light begins to enter."
+    },
+    {
+      "scene": "scene-05",
+      "status": "missing",
+      "path": "public/assets/images/scene-05-the-weight.jpg",
+      "requiredName": "scene-05-the-weight.jpg",
+      "description": "Close-up of hands quietly closing the laptop, then a natural breath. Muted warm."
+    },
+    {
+      "scene": "scene-06",
+      "status": "missing",
+      "path": "public/assets/images/scene-06-one-small-step.jpg",
+      "requiredName": "scene-06-one-small-step.jpg",
+      "description": "Close-up of notebook opening; one small task written on a clean page. Soft warm light."
+    },
+    {
+      "scene": "scene-07",
+      "status": "missing",
+      "path": "public/assets/images/scene-07-moving-again.jpg",
+      "requiredName": "scene-07-moving-again.jpg",
+      "description": "Over-the-shoulder side angle; man returns, opens laptop and works calmly. Warm, realistic."
+    },
+    {
+      "scene": "scene-08",
+      "status": "missing",
+      "path": "public/assets/images/scene-08-the-ending.jpg",
+      "requiredName": "scene-08-the-ending.jpg",
+      "description": "Wide from behind; man works quietly near a window with warm daylight; camera settles."
+    }
+  ],
+  "audio": {
+    "voiceover": {
+      "status": "missing",
+      "mode": "segments",
+      "master": "public/assets/audio/voiceover/voiceover-ar.mp3",
+      "segments": [
+        {
+          "path": "public/assets/audio/voiceover/vo-01.mp3",
+          "startFrame": 0,
+          "durationInFrames": 150,
+          "line": "عارف إنك ممكن تكون عايز تبدأ... وعارف المفروض تعمل إيه، بس مش قادر تتحرك؟"
+        },
+        {
+          "path": "public/assets/audio/voiceover/vo-02.mp3",
+          "startFrame": 150,
+          "durationInFrames": 180,
+          "line": "وتفضل تفكر في كل حاجة... هتبدأ منين؟ وهتعمل إيه؟ وهل هتعرف تكمل؟"
+        },
+        {
+          "path": "public/assets/audio/voiceover/vo-03.mp3",
+          "startFrame": 330,
+          "durationInFrames": 180,
+          "line": "ومع كل حاجة بتفكر فيها... بتحس إن البداية نفسها بقت أصعب."
+        },
+        {
+          "path": "public/assets/audio/voiceover/vo-04.mp3",
+          "startFrame": 510,
+          "durationInFrames": 180,
+          "line": "يمكن إنت مش كسول... يمكن إنت بس شايل أكتر من طاقتك."
+        },
+        {
+          "path": "public/assets/audio/voiceover/vo-05.mp3",
+          "startFrame": 690,
+          "durationInFrames": 180,
+          "line": "لما كل حاجة تبقى مهمة... كل حاجة تبقى مستعجلة... عقلك ساعات مش بيعرف يختار يبدأ بإيه."
+        },
+        {
+          "path": "public/assets/audio/voiceover/vo-06.mp3",
+          "startFrame": 870,
+          "durationInFrames": 180,
+          "line": "يمكن مش محتاج تحل كل حاجة دلوقتي... يمكن محتاج تختار خطوة واحدة بس."
+        },
+        {
+          "path": "public/assets/audio/voiceover/vo-07.mp3",
+          "startFrame": 1050,
+          "durationInFrames": 180,
+          "line": "مش لازم تكون جاهز لكل الطريق... كفاية تبدأ بالخطوة اللي تقدر عليها."
+        },
+        {
+          "path": "public/assets/audio/voiceover/vo-08.mp3",
+          "startFrame": 1230,
+          "durationInFrames": 120,
+          "line": "واحدة واحدة... مش لازم كل حاجة تحصل النهارده."
+        }
+      ]
+    },
+    "ambient": [
+      {
+        "status": "missing",
+        "path": "public/assets/audio/ambient/room-tone-loop.mp3",
+        "volume": 0.1,
+        "loop": true
+      }
+    ],
+    "sfx": [
+      {
+        "status": "missing",
+        "path": "public/assets/audio/sfx/fabric-move.wav",
+        "startFrame": 195,
+        "volume": 0.2
+      },
+      {
+        "status": "missing",
+        "path": "public/assets/audio/sfx/paper-shift.wav",
+        "startFrame": 385,
+        "volume": 0.18
+      },
+      {
+        "status": "missing",
+        "path": "public/assets/audio/sfx/chair-creak.wav",
+        "startFrame": 560,
+        "volume": 0.18
+      },
+      {
+        "status": "missing",
+        "path": "public/assets/audio/sfx/laptop-close.wav",
+        "startFrame": 750,
+        "volume": 0.3
+      },
+      {
+        "status": "missing",
+        "path": "public/assets/audio/sfx/breath.wav",
+        "startFrame": 795,
+        "volume": 0.22
+      },
+      {
+        "status": "missing",
+        "path": "public/assets/audio/sfx/notebook-open.wav",
+        "startFrame": 905,
+        "volume": 0.28
+      },
+      {
+        "status": "missing",
+        "path": "public/assets/audio/sfx/pen-writing-loop.wav",
+        "startFrame": 940,
+        "volume": 0.16
+      },
+      {
+        "status": "missing",
+        "path": "public/assets/audio/sfx/laptop-open.wav",
+        "startFrame": 1090,
+        "volume": 0.3
+      },
+      {
+        "status": "missing",
+        "path": "public/assets/audio/sfx/keyboard-soft-loop.wav",
+        "startFrame": 1140,
+        "volume": 0.14
+      }
+    ]
+  },
+  "fonts": {
+    "status": "present",
+    "family": "IBM Plex Sans Arabic",
+    "directory": "public/assets/fonts",
+    "weights": [200, 300, 400, 500, 600, 700]
+  }
+}
