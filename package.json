@@ -36,6 +36,7 @@
     "lint": "eslint src && tsc --noEmit",
     "build": "remotion bundle",
     "render": "remotion render MatrahReel out/matrah-reel.mp4",
+    "render:ent": "remotion render EntKamWahed out/ent-kam-wahed.mp4",
     "still": "remotion still MatrahReel out/matrah-reel-still.png",
     "upgrade": "remotion upgrade"
   },

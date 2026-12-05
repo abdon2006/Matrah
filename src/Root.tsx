@@ -4,8 +4,8 @@ import { MatrahReel } from './compositions/MatrahReel';
 import { EntKamWahed } from './compositions/EntKamWahed';
 import { TOTAL_DURATION_FRAMES, VIDEO } from './config/scenes';
 import {
-  ENT_KAM_WAHED_SCENES,
-  ENT_KAM_WAHED_VIDEO,
+  ENT_KAM_WAHED,
+  TOTAL_DURATION_FRAMES as ENT_KAM_WAHED_DURATION,
 } from './config/entKamWahed';
 
 /**
@@ -26,10 +26,10 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="EntKamWahed"
         component={EntKamWahed}
-        width={ENT_KAM_WAHED_VIDEO.width}
-        height={ENT_KAM_WAHED_VIDEO.height}
-        fps={ENT_KAM_WAHED_VIDEO.fps}
-        durationInFrames={ENT_KAM_WAHED_SCENES.totalDurationInFrames}
+        width={ENT_KAM_WAHED.width}
+        height={ENT_KAM_WAHED.height}
+        fps={ENT_KAM_WAHED.fps}
+        durationInFrames={ENT_KAM_WAHED_DURATION}
       />
     </>
   );
