@@ -5,7 +5,7 @@
 A Remotion project for **MATRAH (مَطرح)**, an Arabic youth content brand about
 psychology, self-awareness and everyday human experience.
 
-The current film is **«ليه مبنتحركش؟»** (*The Weight of Starting*): a
+The preserved baseline film is **«ليه مبنتحركش؟»** (*The Weight of Starting*): a
 45-second vertical piece about the paralysis that looks like laziness but is
 usually overload.
 
@@ -13,6 +13,14 @@ usually overload.
 - 1080×1920 · 30 fps · 1350 frames · 45.00 s
 - Language: Egyptian Arabic
 - Format: Instagram Reels / TikTok
+
+The current build is **«إنت كام واحد؟»** — see
+[DEC-016](DECISIONS.md). It ships as its own composition and never touches the
+baseline.
+
+- Composition: `EntKamWahed`
+- 1080×1920 · 30 fps · 3255 frames · 108.50 s
+- Seven scenes plus an outro; config in `src/config/entKamWahed.ts`
 
 ## Current state
 
@@ -23,8 +31,9 @@ lighting grades, end card, audio architecture).
 The visual direction has since changed to **Editorial Motion Graphics /
 Structured Visual Storytelling**. The cinematic baseline is preserved in Git
 (tag `checkpoint-cinematic-baseline`) and in the current scene components, but
-it is no longer the target style. The new motion-graphics system has **not**
-been built yet.
+it is no longer the target style. A full editorial build of «إنت كام واحد؟»
+now exists as `EntKamWahed`; its layouts and motion timings are still awaiting
+owner approval.
 
 The preserved cinematic components are not templates for the new direction.
 In particular, `SceneWrapper` defaults to Dark Gray; editorial scenes should

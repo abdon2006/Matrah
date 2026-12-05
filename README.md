@@ -5,15 +5,17 @@ psychology, self-awareness and everyday human experience.
 
 - **Tagline:** حكايتنا واحدة
 - **Bio:** مساحة نفهم فيها نفسنا.
-- **Current film:** «ليه مبنتحركش؟» — *The Weight of Starting*
-- **Format:** 1080×1920 · 30 fps · 1350 frames · 45 seconds · Egyptian Arabic
+- **Preserved baseline:** «ليه مبنتحركش؟» — *The Weight of Starting* · 45 s
+- **Current build:** «إنت كام واحد؟» · 108.5 s
+- **Format:** 1080×1920 · 30 fps · Egyptian Arabic
 - **Repository:** https://github.com/abdon2006/Matrah
 
 > **Status:** preparation. The working cinematic baseline is preserved, the
 > project is documented, and the new **Editorial Motion Graphics** direction
-> is approved. A two-scene prototype now exists for visual review; the full
-> motion-graphics system is not approved or implemented. The approved Foda
-> Naskh / FS Albert Arabic font files are still missing.
+> is approved. «إنت كام واحد؟» now exists as a full separate composition
+> (108.5 s) for visual review; its layouts and motion timings are still
+> awaiting owner approval. The approved Foda Naskh / FS Albert Arabic font
+> files are still missing.
 
 ---
 
@@ -69,10 +71,11 @@ Open the Studio URL printed in the terminal (default
 npm run studio -- --port=3030
 ```
 
-The composition is available at:
+The compositions are available at:
 
 ```text
-http://localhost:3030/MatrahReel
+http://localhost:3030/MatrahReel     preserved cinematic baseline (45s)
+http://localhost:3030/EntKamWahed    «إنت كام واحد؟» (108.5s)
 ```
 
 ## Commands
@@ -86,6 +89,7 @@ http://localhost:3030/MatrahReel
 | `npm run build` | Bundle the project |
 | `npm run still` | Render a single still to `out/` |
 | `npm run render` | Render the full MP4 to `out/matrah-reel.mp4` |
+| `npm run render:ent` | Render «إنت كام واحد؟» to `out/ent-kam-wahed.mp4` |
 
 **Do not render the final MP4** until the visual system, storyboard, assets and
 audio are approved.
@@ -103,22 +107,38 @@ audio are approved.
 Scene timing is declared only in `src/config/scenes.ts`. A boot-time assertion
 fails if the total is not exactly 1350 frames.
 
-### Prototype — «إنت كام واحد؟»
+### «إنت كام واحد؟»
 
-`EntKamWahed` is a separate, **unapproved** two-scene prototype for reviewing
-the Editorial Motion Graphics direction: a question scene and a burst scene.
-It does not replace `MatrahReel` and shares none of its timeline or scenes.
+`EntKamWahed` is the current editorial film: seven scenes plus an outro, built
+on one organic shape family. It is a separate composition and does not replace
+`MatrahReel` or share any of its timeline, scenes or components.
 
 | Item | Value |
 | --- | --- |
 | ID | `EntKamWahed` |
 | Resolution | 1080×1920 |
 | Frame rate | 30 fps |
-| Duration | 330 frames (11.00 s) |
+| Duration | 3255 frames (108.50 s) |
 | Config | `src/config/entKamWahed.ts` |
 
-Scene 01 is 150 frames; Scene 02 is 180 frames. Text, durations, blob geometry
-and burst layout live in the config file, not in the scene components.
+| # | Scene | Frames |
+| --- | --- | --- |
+| 01 | The Hook | 345 |
+| 02 | The Pattern | 450 |
+| 03 | Style or Self | 420 |
+| 04 | Cognitive Dissonance | 510 |
+| 05 | The Invisible Audience | 450 |
+| 06 | The Three Steps | 600 |
+| 07 | The Ending | 330 |
+| — | Outro | 150 |
+
+All copy, layout, timing and blob geometry live in the config file. Scene
+components read from it and never declare their own text or start frames. A
+boot-time assertion fails if the scene durations do not add up to
+`TOTAL_DURATION_FRAMES`.
+
+The visual design is still **awaiting owner review**; passing `npm run check`
+is not visual approval.
 
 ## Repository structure
 
@@ -142,7 +162,7 @@ and burst layout live in the config file, not in the scene components.
 ├── reference/                local reference video (ignored by Git)
 ├── src/
 │   ├── Root.tsx              composition registration
-│   ├── compositions/         MatrahReel + EntKamWahed prototype
+│   ├── compositions/         MatrahReel + EntKamWahed
 │   ├── config/               timeline, theme, fonts, audio, assets
 │   ├── components/           reusable primitives
 │   ├── scenes/               one component per scene

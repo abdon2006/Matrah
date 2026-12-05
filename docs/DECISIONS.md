@@ -258,7 +258,37 @@ the source of truth; chat history is not.
 
 ---
 
-## Decision template
+## DEC-016 — «إنت كام واحد؟» is its own composition
+
+- **Date recorded:** 2026-12-05
+- **Decision:** The new 108.5-second film «إنت كام واحد؟» ships as a separate
+  composition, `EntKamWahed` (1080×1920, 30 fps, 3255 frames, seven scenes plus
+  an outro). It lives in `src/config/entKamWahed.ts`,
+  `src/compositions/EntKamWahed.tsx` and `src/scenes/entKamWahed/`.
+  `MatrahReel`, `src/config/scenes.ts` and `src/scenes/Scene01–08.tsx` stay
+  untouched.
+- **Reason:** The new brief asks for a 90–110 s film with its own copy and
+  timeline, while DEC-001, DEC-015 and the Git tag
+  `checkpoint-cinematic-baseline` require the 45-second baseline to stay
+  runnable. Reusing the `MatrahReel` ID or its `SceneXX.tsx` filenames would
+  have overwritten preserved work with no preview path back.
+- **Status:** Approved (structure only)
+- **Constraints:**
+  - Scene copy, layout, timing and blob geometry live only in
+    `src/config/entKamWahed.ts`; scene components never declare their own text
+    or start frames.
+  - The film uses one organic shape family generated deterministically from
+    fixed seeds. No `Math.random()`, no CSS transitions, no per-letter Arabic
+    animation.
+  - No voiceover, music or logo. Audio remains disabled until real recordings
+    are delivered.
+  - Typography still resolves to the IBM Plex Sans Arabic baseline;
+    `theme.fonts.heading` and `theme.fonts.body` are the two swap points once
+    Foda Naskh and FS Albert Arabic arrive (DEC-004, DEC-010).
+  - This decision approves the structure, not the look. Scene layouts, motion
+    timings and the outro remain **Pending** owner review (DEC-011).
+
+
 
 ```text
 ## DEC-XXX — Title
