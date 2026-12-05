@@ -5,6 +5,8 @@ type Props = {
   readonly text: string;
   readonly size: number;
   readonly weight?: 200 | 300 | 400 | 500 | 600 | 700;
+  /** Typography role. Headings use `heading`, everything else `body`. */
+  readonly family?: string;
   readonly color?: string;
   readonly align?: CSSProperties['textAlign'];
   readonly lineHeight?: number;
@@ -22,6 +24,7 @@ export const ArabicText: React.FC<Props> = ({
   text,
   size,
   weight = 400,
+  family = theme.fonts.body,
   color = theme.colors.warmCharcoal,
   align = 'center',
   lineHeight = 1.45,
@@ -33,7 +36,7 @@ export const ArabicText: React.FC<Props> = ({
       dir="rtl"
       lang="ar"
       style={{
-        fontFamily: theme.fonts.arabic,
+        fontFamily: family,
         fontSize: size,
         fontWeight: weight,
         color,

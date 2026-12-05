@@ -34,11 +34,18 @@ export const theme = {
   },
   fonts: {
     // Temporary baseline. Approved: Foda Naskh (headings) + FS Albert Arabic
-    // (body). See docs/ASSET_MANIFEST.md before changing this. The CSS
-    // fallbacks are technical only; they are not approved brand faces.
+    // (body). Those files have not been delivered, so both roles resolve to
+    // the same local fallback. Swapping the two stacks below is the only edit
+    // needed once the fonts arrive (DEC-004 / DEC-010). See
+    // docs/ASSET_MANIFEST.md before changing this.
     arabicFamily: 'IBM Plex Sans Arabic',
     arabic:
       '"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif',
+    /** Headings, statements, highlighted words. Approved face: Foda Naskh. */
+    heading:
+      '"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif',
+    /** Body, captions, labels. Approved face: FS Albert Arabic. */
+    body: '"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif',
     ui: '"Inter", "Segoe UI", Helvetica, Arial, sans-serif',
     mono: '"SFMono-Regular", "Roboto Mono", "Courier New", monospace',
   },

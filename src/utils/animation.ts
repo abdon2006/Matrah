@@ -9,6 +9,12 @@ import type { CameraMove } from '../config/scenes';
 export const easeInOut = Easing.bezier(0.45, 0, 0.25, 1);
 export const easeOut = Easing.bezier(0.16, 1, 0.3, 1);
 
+/**
+ * Editorial default for «إنت كام واحد؟»: calm, no snap.
+ * The cinematic baseline keeps easeInOut / easeOut above.
+ */
+export const easeSoft = Easing.bezier(0.25, 0.1, 0.25, 1);
+
 export const clamp = {
   extrapolateLeft: 'clamp' as const,
   extrapolateRight: 'clamp' as const,
