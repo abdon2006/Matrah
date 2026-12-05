@@ -10,9 +10,10 @@ repository. Read it before changing anything.
 3. `docs/DECISIONS.md`
 4. `docs/BRAND_GUIDELINES.md`
 5. `docs/CONTENT_SCRIPT.md`
-6. `docs/REFERENCE_ANALYSIS.md`
-7. `docs/MOTION_SYSTEM.md`
-8. `docs/ASSET_MANIFEST.md`
+6. `docs/VISUAL_THINKING_METHODOLOGY.md`
+7. `docs/REFERENCE_ANALYSIS.md`
+8. `docs/MOTION_SYSTEM.md`
+9. `docs/ASSET_MANIFEST.md`
 
 The repository documentation is the source of truth. Do not rely on chat
 history or an AI tool's private memory as the only record of a decision.
@@ -49,15 +50,20 @@ setbacks, self-understanding and personal growth.
 The current direction is **Editorial Motion Graphics / Structured Visual
 Storytelling**.
 
-Ideas are communicated through:
+Ideas are communicated through a flexible editorial toolset:
 
 - typography and text hierarchy;
-- cards and panels;
+- shapes, panels and cards;
 - screen divisions and split layouts;
 - diagrams and connected elements;
+- custom, organic or abstract elements when they serve the scene;
 - progressive disclosure of information;
 - meaningful, restrained motion;
 - transitions between compositions.
+
+These are available tools, not a fixed template. Not every idea needs a card,
+not every scene is typography-only, and an element does not have to literalise
+a word. Choose the simplest form that carries the idea.
 
 The previous cinematic direction — recurring character, cinematic
 environments, camera moves and realistic lighting — is **retired for the
@@ -108,19 +114,29 @@ See `public/assets/fonts/README.md` and `docs/ASSET_MANIFEST.md`.
 
 ## 4. Colour palette
 
-Established brand colours:
+Established brand colours (latest approved palette):
 
 | Token | Hex |
 | --- | --- |
-| Terracotta | `#B85C38` |
+| Terracotta | `#B6613E` |
 | Antique Cream | `#F9F6F0` |
-| Warm Charcoal | `#2C2A29` |
-| Soft Earth | `#D4A373` |
+| Dark Gray | `#3B3937` |
+| Beige | `#E8DCCE` |
 
-The final distribution and proportions across layouts are **not approved
-yet**. Do not invent a fixed ratio or impose an unapproved palette system.
-Use the brand colours for exploration and record the approved ratio in
-`docs/DECISIONS.md` before implementation.
+The previous codes (`#B85C38`, `#2C2A29`, `#D4A373`) are retired; see
+DEC-013 in `docs/DECISIONS.md`.
+
+Usage guidance (DEC-015):
+
+- **Antique Cream** is the default background in most scenes.
+- **Terracotta** is the primary accent and highlight; it does not need to
+  dominate every scene.
+- **Dark Gray** may be used in specific scenes when it serves the content. It
+  is not a dark-mode alternative.
+- **Beige** is a supporting tone.
+
+Do not impose a fixed usage ratio. Choose the balance per scene and verify it
+visually.
 
 ---
 
@@ -167,7 +183,8 @@ Three beds only:
 
 The existing 45-second composition is the baseline. Preserve its duration,
 frame rate and resolution unless a change is explicitly approved and recorded
-in `docs/DECISIONS.md`.
+in `docs/DECISIONS.md`. The scene windows below belong to that baseline; they
+are not a timing template for new editorial films.
 
 Current scene windows:
 
@@ -191,7 +208,10 @@ Current scene windows:
 - Small, focused files; one responsibility per component.
 - Prefer composition over configuration flags.
 - Reuse `SceneWrapper`, `ArabicText`, `FadeToColor`, `SoundLayer` and the
-  shared animation utilities where appropriate.
+  shared animation utilities where appropriate. Note that the existing
+  `SceneWrapper` is the preserved cinematic wrapper and defaults to Dark Gray;
+  editorial scenes should set their own background (Antique Cream by default)
+  or use a new wrapper.
 - Keep Arabic strings in content/config modules, not scattered through JSX.
 - Comments explain intent, not syntax.
 - Run `npm run check` and verify in Remotion Studio after every meaningful
@@ -203,6 +223,10 @@ Current scene windows:
 
 - Do not change the brand identity, voice or approved script.
 - Do not invent a new content direction, character or visual system.
+- Do not turn the editorial system into a fixed template or force every idea
+  into a card, diagram or the same layout.
+- Do not impose a fixed palette ratio or treat Dark Gray as a dark-mode
+  alternative.
 - Do not copy the reference video's appearance or content.
 - Do not add background music or synthetic voiceover.
 - Do not display full subtitles unless explicitly requested.
@@ -238,6 +262,21 @@ At each major stage:
 3. Wait for owner approval before the next major stage.
 4. Implement only what was approved.
 5. Verify the result before reporting completion.
+
+### Design and motion work — mandatory methodology
+
+Before any task involving visual design, scene development, storyboarding or
+motion design:
+
+1. Read `docs/VISUAL_THINKING_METHODOLOGY.md`.
+2. Apply its 0–9 workflow before proposing a layout or writing code.
+3. Present the reasoning and the rejected alternatives, not only the output.
+4. Work on one scene at a time and wait for approval before implementation.
+5. If the methodology conflicts with another instruction, surface the conflict
+   and ask. Never silently override a documented decision.
+
+The methodology is the default thinking process for every future session. It
+is not optional reading.
 
 Do not make major creative decisions independently.
 

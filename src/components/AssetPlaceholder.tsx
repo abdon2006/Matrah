@@ -114,9 +114,9 @@ const Meta: React.FC<{
 };
 
 /**
- * Clearly labelled production placeholder used only while the approved
- * cinematic still is missing. It is deliberately a slate, not a pretend
- * photograph: no gradients or CSS shapes are used to imitate photography.
+ * Clearly labelled production placeholder used only by the preserved
+ * cinematic baseline while the old stills are absent. It is not part of the
+ * editorial direction.
  *
  * Drop the exact file listed below into public/ and the real image replaces
  * this slate automatically on the next Studio reload.
@@ -210,7 +210,7 @@ export const AssetPlaceholder: React.FC<Props> = ({ scene }) => {
       >
         <div
           style={{
-            border: `1px solid rgba(184, 92, 56, 0.65)`,
+            border: `1px solid ${theme.colors.terracottaMuted}`,
             borderRadius: 999,
             padding: '10px 20px 9px',
             fontFamily: theme.fonts.ui,

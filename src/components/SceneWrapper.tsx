@@ -9,9 +9,10 @@ type Props = {
 };
 
 /**
- * Structural wrapper shared by every scene.
- * Timing lives in src/config/scenes.ts; this component only supplies the
- * cinematic frame, clipping and a data attribute for review tooling.
+ * Structural wrapper used by the preserved cinematic scenes.
+ * Timing lives in src/config/scenes.ts; this component supplies the cinematic
+ * frame and clipping. New editorial scenes should set their own background
+ * (Antique Cream by default) or use a new wrapper.
  */
 export const SceneWrapper: React.FC<Props> = ({ scene, children }) => {
   const style: CSSProperties = {

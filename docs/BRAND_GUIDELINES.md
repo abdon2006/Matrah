@@ -51,13 +51,17 @@ Do not:
 **Editorial Motion Graphics / Structured Visual Storytelling.**
 
 The idea is the image. Visual interest comes from composition, typography,
-cards, panels, diagrams and meaningful motion — not from cinematic footage or
-an animated character.
+shapes, panels, cards, diagrams, custom or abstract elements and meaningful
+motion — not from cinematic footage or an animated character.
+
+These are tools, not a template. Not every idea needs a card; not every scene
+is typography-only; an element does not have to literalise a word.
 
 Principles:
 
 - One idea per composition.
-- Clear hierarchy: headline → visual → supporting line.
+- A clear hierarchy is required, but the order may vary: statement, visual,
+  supporting line, or another structure that serves the idea.
 - Generous negative space.
 - Editorial restraint; no decorative clutter.
 - Structure first, decoration last.
@@ -91,26 +95,34 @@ Rules:
 
 ## 6. Colour
 
-Established palette:
+Established palette (latest approved):
 
 | Colour | Hex | Role |
 | --- | --- | --- |
-| Terracotta | `#B85C38` | Accent, emphasis, brand signal |
+| Terracotta | `#B6613E` | Accent, emphasis, brand signal |
 | Antique Cream | `#F9F6F0` | Light field, breathing space |
-| Warm Charcoal | `#2C2A29` | Dark field, contrast, depth |
-| Soft Earth | `#D4A373` | Secondary warmth, supporting tone |
+| Dark Gray | `#3B3937` | Dark field, contrast, depth |
+| Beige | `#E8DCCE` | Secondary warmth, supporting tone |
 
-The palette is fixed. The **proportion and distribution** across layouts are
-not approved. Do not impose a ratio or a "dark mode" rule until the owner
-approves it in `docs/DECISIONS.md`.
+The previous codes — `#B85C38`, `#2C2A29` and `#D4A373` — are retired and
+must not be used in new work. See DEC-013 in `docs/DECISIONS.md`.
 
-Working guidance only (not an approved ratio): use cream and charcoal as the
-two main fields, terracotta sparingly for emphasis, and Soft Earth as a
-supporting tone. Validate every composition visually before committing.
+The palette is fixed. Usage is judged per scene; there is **no fixed ratio**
+(DEC-015).
+
+- **Antique Cream** is the default background in most scenes.
+- **Terracotta** is the primary accent and highlight; it does not need to
+  dominate every scene.
+- **Dark Gray** may be used in specific scenes when it serves the content. It
+  is not a dark-mode alternative.
+- **Beige** is a supporting tone.
+
+Do not impose a fixed ratio or a "dark mode" rule. Validate every composition
+visually before committing.
 
 ## 7. Layout language
 
-The system should eventually support:
+The system should support a flexible set of options, including:
 
 - full-screen typography;
 - split-screen compositions;
@@ -118,7 +130,11 @@ The system should eventually support:
 - stacked cards;
 - connected panels;
 - diagram-led compositions;
-- a single statement with generous space.
+- a single statement with generous space;
+- shape-led, organic or abstract compositions when they serve the idea.
+
+These are options, not a required sequence or a fixed template. Choose the
+minimum form that carries the idea.
 
 Cards and panels are containers for ideas, not decoration. A card should have
 a clear reason to exist: it groups, contrasts, sequences or reveals.
@@ -129,12 +145,15 @@ a clear reason to exist: it groups, contrasts, sequences or reveals.
 - Use fade, slide, scale, stagger, expansion, transformation and connecting
   lines only when they clarify the idea.
 - Prefer one strong move per beat over many small effects.
-- Keep timing consistent across scenes; define it in the motion system, not
-  ad hoc in each scene.
+- Use shared motion tokens as a starting point, but keep timing per scene.
+  There is no fixed duration for every element.
+- An element may arrive before, with or after the spoken phrase, depending on
+  meaning and rhythm.
 - Respect Arabic reading direction when revealing text.
 - Never animate every element simply because it can move.
 
-Detailed, approved timings live in `docs/MOTION_SYSTEM.md`.
+Detailed motion tokens and implementation rules are proposed in
+`docs/MOTION_SYSTEM.md`; they are not approved yet.
 
 ## 9. Audio
 
@@ -156,9 +175,9 @@ Detailed, approved timings live in `docs/MOTION_SYSTEM.md`.
 
 - No generic corporate presentation look.
 - No stock photography presented as brand imagery.
-- No cartoon characters or unnecessary illustration.
+- No cartoon characters or illustration that fails the deletion test.
 - No excessive gradients, glow or decorative effects.
 - No overloaded screens.
 - No copying the reference video's colours, type, branding, subject or creator
   identity.
-- No unapproved palette ratios, layouts or end cards.
+- No fixed palette ratio, unapproved layout system or unapproved end card.

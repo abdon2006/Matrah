@@ -4,14 +4,25 @@
  * Never hard-code brand colours inside scenes.
  */
 
+const brandColors = {
+  terracotta: '#B6613E',
+  antiqueCream: '#F9F6F0',
+  darkGray: '#3B3937',
+  beige: '#E8DCCE',
+} as const;
+
 export const theme = {
   colors: {
-    terracotta: '#B85C38',
-    antiqueCream: '#F9F6F0',
-    warmCharcoal: '#2C2A29',
-    softEarth: '#D4A373',
+    ...brandColors,
+    // Legacy token names kept for the preserved cinematic components. They
+    // resolve to the current palette; new work should use darkGray / beige.
+    warmCharcoal: brandColors.darkGray,
+    softEarth: brandColors.beige,
+    // Translucent terracotta for preserved baseline slates.
+    terracottaMuted: 'rgba(182, 97, 62, 0.65)',
 
-    // Supporting neutrals used for production UI and cinematic grading.
+    // Cinematic-baseline supporting neutrals. Not part of the brand palette;
+    // do not use them in new editorial scenes.
     ink: '#242220',
     mutedInk: '#6F6A62',
     coldShadow: '#1B2B33',
@@ -23,7 +34,8 @@ export const theme = {
   },
   fonts: {
     // Temporary baseline. Approved: Foda Naskh (headings) + FS Albert Arabic
-    // (body). See docs/ASSET_MANIFEST.md before changing this.
+    // (body). See docs/ASSET_MANIFEST.md before changing this. The CSS
+    // fallbacks are technical only; they are not approved brand faces.
     arabicFamily: 'IBM Plex Sans Arabic',
     arabic:
       '"IBM Plex Sans Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif',

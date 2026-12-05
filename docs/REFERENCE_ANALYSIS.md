@@ -213,7 +213,8 @@ typography, and the MATRAH script.
 
 ## 5. Possible applications to MATRAH (proposal only)
 
-These are directions to explore, not approved decisions.
+These are directions to explore for the preserved «ليه مبنتحركش؟» baseline,
+not approved decisions and not a template for future films.
 
 | MATRAH beat | Possible visual treatment |
 | --- | --- |
@@ -233,13 +234,15 @@ The actual scene design belongs to Stage 5 and requires owner approval.
 ## 6. Implications for the MATRAH system
 
 1. **Build a small set of primitives, not a template per scene:** card,
-   panel, chip, connector, node, statement block, list row, takeaway bar.
-2. **Define layout zones** (headline / stage / takeaway) once and reuse them
-   with variation.
+   panel, chip, connector, node, statement block, list row, takeaway bar, plus
+   custom elements when the idea needs them.
+2. **Define a small set of optional layout zones** (headline / stage /
+   takeaway) that can be reused with variation — not a mandatory template.
 3. **Define a progressive-disclosure timing model** (enter, settle, hand-off)
-   so scenes feel like one system.
-4. **Plan light and dark acts** as a structural rhythm, subject to the
-   unapproved palette-ratio decision.
+   so scenes feel like one system without identical timing.
+4. **Plan light and dark acts** as a structural rhythm. Palette usage follows
+   DEC-015: there is no fixed ratio, and Dark Gray is not a dark-mode
+   alternative.
 5. **Design for phone legibility first:** large type, few elements, strong
    contrast, generous margins.
 6. **Keep motion explainable:** every move should reveal, connect, reduce or
@@ -250,6 +253,6 @@ The actual scene design belongs to Stage 5 and requires owner approval.
 ## 7. Status
 
 - Reference found and analysed: **yes**.
-- Analysis is observational, not an approval of any layout, colour ratio or
+- Analysis is observational, not an approval of any layout, colour usage or
   motion timing.
 - Next step: owner review, then a MATRAH visual-system proposal (Stage 3).

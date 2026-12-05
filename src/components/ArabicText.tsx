@@ -15,7 +15,7 @@ type Props = {
 /**
  * Arabic typography primitive.
  *
- * Enforces RTL, the correct language tag and the MATRAH typeface. Arabic is
+ * Enforces RTL, the correct language tag and the MATRAH font stack. Arabic is
  * never letter-spaced or uppercased. Animate words or blocks, never letters.
  */
 export const ArabicText: React.FC<Props> = ({

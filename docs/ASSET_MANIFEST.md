@@ -202,6 +202,6 @@ Do not ignore `public/` wholesale. Only restricted files are excluded.
 - [ ] Deliver the voiceover (master or eight clips) and enable the bed.
 - [ ] Deliver room tone and enable the ambient bed.
 - [ ] Approve the new SFX list for the motion-graphics cut.
-- [ ] Confirm the palette ratio and record it.
+- [ ] Confirm palette usage guidance; there is no fixed ratio (DEC-015).
 - [ ] Approve the storyboard, layouts, motion timings and end card.
 - [ ] Review the composition with the creator before any final render.

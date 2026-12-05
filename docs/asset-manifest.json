@@ -1,7 +1,7 @@
 {
   "project": "MATRAH — ليه مبنتحركش؟ (The Weight of Starting)",
   "composition": "MatrahReel",
-  "status": "preparation — cinematic baseline preserved; motion-graphics system not implemented",
+  "status": "preparation — editorial direction approved; cinematic baseline preserved; motion-graphics system not implemented",
   "format": {
     "width": 1080,
     "height": 1920,
@@ -212,13 +212,26 @@
         "startFrame": 1140,
         "volume": 0.14
       }
-    ]
+    ],
+    "sfxNote": "Baseline cinematic cue names; a new cue list is required for the editorial cut."
   },
   "palette": {
-    "terracotta": "#B85C38",
+    "terracotta": "#B6613E",
     "antiqueCream": "#F9F6F0",
-    "warmCharcoal": "#2C2A29",
-    "softEarth": "#D4A373",
-    "ratio": "pending approval"
+    "darkGray": "#3B3937",
+    "beige": "#E8DCCE",
+    "themeTokenAliases": {
+      "warmCharcoal": "darkGray",
+      "softEarth": "beige"
+    },
+    "usage": {
+      "defaultBackground": "antiqueCream",
+      "primaryAccent": "terracotta",
+      "situationalDarkField": "darkGray — only when the scene needs it; not a dark-mode alternative",
+      "supportingTone": "beige",
+      "fixedRatio": false
+    },
+    "codesDecision": "DEC-013",
+    "usageDecision": "DEC-015"
   }
 }

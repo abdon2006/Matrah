@@ -4,8 +4,10 @@
 
 This document describes the motion system we intend to build. It is a
 proposal for Stage 4. Nothing here should be treated as a final timing,
-layout or visual decision. Update this file when the owner approves the
-system and again when it is implemented.
+layout or visual decision. It is subordinate to
+`docs/VISUAL_THINKING_METHODOLOGY.md`: the methodology decides what a scene
+needs; this file only proposes reusable motion tools. Update this file when the
+owner approves the system and again when it is implemented.
 
 ---
 
@@ -16,7 +18,8 @@ Motion must:
 1. **Explain** — reveal relationships, sequence and hierarchy.
 2. **Guide** — tell the eye where to look next.
 3. **Pace** — give the viewer time to read before the next idea arrives.
-4. **Unify** — make eight scenes feel like one system.
+4. **Unify** — make the film feel like one system without repeating one
+   template.
 5. **Stay quiet** — never compete with the voiceover.
 
 Motion must not:
@@ -39,8 +42,10 @@ Motion must not:
 | `breath` | 36–60 | a deliberate pause before a key statement |
 | scene | 150–180 | full narrative beat |
 
-These are starting points for review, not approved values. Final values
-should be defined once and imported by every scene, never retyped.
+These are starting points for review, not approved values. There is no fixed
+duration for every element. Shared tokens may be defined once and imported,
+but each scene chooses its own timing from the voiceover, the idea and the
+emotional direction.
 
 ### Reading holds
 
@@ -73,6 +78,9 @@ All easing must be deterministic and frame-based.
 
 ## 4. Motion primitives to build
 
+These are options, not a mandatory kit. Use only the primitives the scene
+needs; do not turn them into a fixed template.
+
 ### 4.1 Text
 
 - **Line reveal:** each line rises a few pixels and fades in.
@@ -91,6 +99,8 @@ Arabic rules:
 - Highlight blocks must respect Arabic descenders and diacritics.
 
 ### 4.2 Cards
+
+Cards are optional containers, not the default for every idea.
 
 - **Enter:** fade + small vertical lift + scale from 0.98 to 1.
 - **Exit:** fade + slight lift, or collapse into a successor card.
@@ -120,13 +130,14 @@ Arabic rules:
 
 - Rows appear one at a time.
 - The active row is emphasised; completed rows stay visible but recede.
-- A numbered sequence may use a left rule and a small index, never a busy
+- A numbered sequence may use a side rule and a small index, never a busy
   icon set.
 
 ### 4.6 Takeaway bar
 
-A bottom summary card appears last, after the visual argument is complete.
-It should feel like a conclusion, not another item in the list.
+An optional bottom summary card, used only when the idea needs a conclusion.
+It appears after the visual argument is complete and should feel like a
+conclusion, not another item in the list.
 
 ---
 
@@ -158,11 +169,14 @@ transition itself should be a single readable move, not a colour effect.
 ## 6. Scene hand-off rules
 
 - One scene owns one idea.
-- The last 6–10 frames of a scene should not introduce new information.
-- The first 6–10 frames of the next scene should establish the new field
-  before the first word appears.
-- The voiceover is the clock. Visual entrances should land just before or with
-  the spoken phrase, not after it.
+- The last frames of a scene should not introduce new information; leave room
+  for the hand-off.
+- The first frames of the next scene should establish the new field. The first
+  word may arrive before, with or after that establishment, depending on the
+  scene.
+- The voiceover is a primary reference, not a fixed clock. An element may
+  arrive before, with or after the spoken phrase depending on meaning and
+  rhythm. Do not land important information after the viewer needed it.
 - Do not let a card or line cross the scene boundary unless it is an approved
   shared-element transition.
 
@@ -200,7 +214,8 @@ Final cue points are blocked until the voiceover recording is delivered.
 
 - Final timing tokens and easing curves.
 - Whether springs are allowed for card landings.
-- Light/dark act rhythm and palette ratios.
+- Light/dark act rhythm. Palette usage follows DEC-015; there is no fixed
+  ratio.
 - Which scenes use diagrams vs. pure typography.
 - Transition vocabulary (shared element vs. crossfade vs. mask).
 - End-card motion and final composition.

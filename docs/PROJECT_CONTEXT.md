@@ -26,14 +26,22 @@ Structured Visual Storytelling**. The cinematic baseline is preserved in Git
 it is no longer the target style. The new motion-graphics system has **not**
 been built yet.
 
+The preserved cinematic components are not templates for the new direction.
+In particular, `SceneWrapper` defaults to Dark Gray; editorial scenes should
+set their own background (Antique Cream by default) or use a new wrapper. The
+preserved placeholder slate still carries its original cinematic copy; it is
+intentionally unchanged so the baseline renders as it did.
+
 Current blockers:
 
 - Foda Naskh and FS Albert Arabic font files are not in the repository.
-- The 8 cinematic stills and all audio recordings were never supplied; they
-  are no longer required for the new direction.
+- The 8 cinematic stills were never supplied and are no longer required for
+  the new direction. The voiceover, room tone and SFX are still missing and
+  remain required.
 - The reference video is available locally at `reference/sample-video.mp4`
   and is intentionally excluded from Git.
-- Final palette ratios, layouts, motion timings and end card are not approved.
+- Final layouts, motion timings and end card are not approved. Palette usage
+  follows DEC-015; there is no fixed palette ratio.
 
 ## Architecture
 
@@ -61,6 +69,10 @@ Key invariants:
 - Missing media is skipped through `hasStaticAsset()`.
 - Arabic text goes through `ArabicText` (RTL, no letter-spacing).
 
+`src/config/scenes.ts` is the timeline and cinematic metadata for the current
+film. It is not the editorial scene model for future films; a new film may
+need its own scene configuration.
+
 ## Production workflow
 
 1. Repository audit (read-only).
@@ -84,6 +96,7 @@ before the motion-graphics build.
 | Decisions | `docs/DECISIONS.md` |
 | Brand | `docs/BRAND_GUIDELINES.md` |
 | Script | `docs/CONTENT_SCRIPT.md` |
+| Design thinking | `docs/VISUAL_THINKING_METHODOLOGY.md` |
 | Reference study | `docs/REFERENCE_ANALYSIS.md` |
 | Motion plan | `docs/MOTION_SYSTEM.md` |
 | Assets and licensing | `docs/ASSET_MANIFEST.md` |
