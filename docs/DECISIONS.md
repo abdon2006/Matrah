@@ -288,7 +288,139 @@ the source of truth; chat history is not.
   - This decision approves the structure, not the look. Scene layouts, motion
     timings and the outro remain **Pending** owner review (DEC-011).
 
+---
 
+## DEC-017 — «المقارنة» is its own composition (palette exception)
+
+- **Date recorded:** 2026-12-10
+- **Decision:** The 44-second film «المقارنة» ships as a separate composition,
+  `Comparison` (1080×1920, 30 fps, 1320 frames, four scenes). It lives in
+  `src/config/comparison.ts`, `src/compositions/Comparison.tsx` and
+  `src/scenes/comparison/`. `MatrahReel` and `EntKamWahed` are untouched.
+- **Palette:** the owner requested the pre-DEC-013 codes for this film —
+  Terracotta `#B85C38` and Soft Earth `#D4A373`. Dark Gray stays at the
+  currently approved `#3B3937`. The three values are scoped to this
+  composition in `PALETTE` (`src/config/comparison.ts`); `src/config/theme.ts`
+  is unchanged, so the other two films keep the DEC-013 palette.
+- **Reason:** The brief asks for a single abstract figure and a constant dark
+  background across all four scenes, which is a deliberate departure from
+  DEC-015's "Antique Cream is the default background". The owner also asked for
+  a quieter, more restrained look than «إنت كام واحد؟», and fixed the length at
+  roughly 44 seconds.
+- **Status:** Superseded by DEC-018 (visual system, palette, permanent
+  bubble/orbit/meter and locked length). The composition split, script and
+  file layout from this decision still stand.
+- **Constraints:**
+  - Copy, layout, timing, figure geometry, icon set and meter values live only
+    in `src/config/comparison.ts`. Scene components declare no text or start
+    frames. A boot-time assertion fails if the film is not exactly 1320 frames.
+  - The full approved script is stored verbatim in `CONTENT.voiceover` for the
+    recording. It is **not** rendered on screen. On-screen lines are short,
+    approved fragments in `CONTENT.captions` (AGENTS.md §8 still applies).
+  - The whole film uses one hard cut per scene boundary. The cut into scene
+    three is intentional and must not become a crossfade: the 72-frame (2.4 s)
+    freeze is the film's main visual beat.
+  - Dark Gray `#3B3937` is the background in all four scenes for this film
+    only. DEC-015 remains in force for every other composition.
+  - The figure is one abstract shape: tilted head ellipse plus an organic
+    torso, Terracotta, gap 48 px of 568 px total height (8.5%). No face, no
+    character, no cinematic footage.
+  - All graphics are drawn as SVG in code: four icons, the thought bubble and
+    the energy meter. No PNG icon set is used.
+  - No audio is bundled. The voiceover and the ambient/SFX beds stay disabled
+    until real recordings are delivered (DEC-007).
+  - The closing mark is the «مَطرح» wordmark, as in the `EntKamWahed` outro.
+    The abstract standalone mark is **not** used, because no logo file exists in
+    the repository and no approved SVG mark exists.
+  - Typography still resolves to the IBM Plex Sans Arabic baseline (DEC-004,
+    DEC-010).
+  - This decision does not approve the film visually. Scene layouts, motion
+    timings and the ending remain **Pending** owner review.
+
+---
+
+## DEC-018 — «المقارنة» rebuilt on the reference visual system
+
+- **Date recorded:** 2026-12-10
+- **Decision:** The owner approved a full visual rebuild of `Comparison` on the
+  reference video's visual system, adapted to the brand. This supersedes the
+  visual parts of DEC-017 (character, scoped palette exception, permanent
+  bubble/orbit/meter, locked 1320-frame length). The composition ID, script,
+  scene order and `MatrahReel`/`EntKamWahed` separation stay unchanged.
+- **Reason:** The filled abstract figure plus one repeated bubble/orbit/meter
+  composition could not carry the narration's changing meanings. The reference
+  proved that one stage, one thin-line character, semantic colour and a
+  different diagram per idea reads better and calmer.
+- **Status:** Approved (architecture and palette; final look Pending review
+  of the rendered film)
+- **Constraints:**
+  - One shared stage across all four scenes: Dark Gray `#3B3937` surface,
+    radial ambient glow, gentle vignette and a single ground line at y=1330.
+  - The character is a thin-line stick figure (circular head outline, torso,
+    arms, legs; no face), drawn as SVG with deterministic frame-based joints
+    for walk, lean, crouch and head turns. The filled `FigureShape` character
+    is removed from this composition; no second character style is kept here.
+  - Official DEC-013 palette only: Cream `#F9F6F0` = self/primary,
+    Terracotta `#B6613E` = tension/emphasis, Beige `#E8DCCE` = secondary
+    echoes, Dark Gray = surface. The DEC-017 codes `#B85C38`/`#D4A373` and the
+    green/yellow/red meter colours are no longer used anywhere in this film.
+  - The thought bubble, orbiting icons and energy meter are retired as
+    permanent elements (owner wording: their meaning is kept, their form is
+    not). Pressure is shown with ropes from the shoulders, posture and
+    dimming light. Glyphs appear only inside scenes, attached to echoes,
+    rope ends or the ground.
+  - Headlines are short verbatim script fragments in the upper third. The
+    accent line is emphasised with a terracotta underline stroke drawn on,
+    not with coloured text (contrast on Dark Gray).
+  - Motion is draw-on, fade and morph with `easeSoft`; no springs, no orbit
+    rotation, no random jitter. Stillness is held deliberately, including the
+    scene-3 freeze, which now releases into a morph instead of a hard cut.
+  - Scene durations (≈1320 frames total) are estimates until the real
+    voiceover is recorded; the boot-time length assertion from DEC-017 is
+    removed. Retime to the recording, keeping quiet pauses.
+  - Scene 4 keeps one chosen direction: the dumbbell glyph lands on the
+    ground beside the figure, which then walks forward over small ground
+    stones, closing on the «مَطرح» wordmark.
+  - No audio is bundled and no SFX assets were invented. Audio folders remain
+    empty; the film renders silent until real recordings are delivered
+    (DEC-007). Typography remains the IBM Plex Sans Arabic temporary baseline
+    (DEC-004, DEC-010). No logo file exists in the repository, so the wordmark
+    stands in for the abstract mark.
+
+---
+
+## DEC-019 — «المقارنة»: organic strands and physical head movement
+
+- **Date recorded:** 2026-12-11
+- **Decision:** Two surgical refinements to the approved DEC-018 build, with no
+  change to composition, staging, palette, glow, typography, scene order or
+  durations. (1) The shoulder-to-glyph lines are now organic strands rather
+  than a taut quadratic curve: a sampled filament with a slow downward bow and
+  a gentle travelling wave that never reaches the endpoints. (2) Head turns
+  are driven by the real on-screen position of their target and are paired
+  with a small upper-body shift (`torsoShiftX`) and lean relaxation, so a
+  glance is a posture change, not an isolated head rotation.
+- **Reason:** The previous lines read as technical cables between the figure
+  and the icons, and the ±20 px head-only swings in scenes 1 and 3 made the
+  character look like a floating head turning without its body.
+- **Status:** Approved in principle by the brief; the rendered result is
+  **Pending** owner review (`out/comparison-review3.mp4`).
+- **Constraints:**
+  - Strand geometry, wave amplitude and phase live in
+    `src/components/comparison/TensionRope.tsx`. Tension removes the bow but
+    keeps a small flow; the wave is zero at both endpoints, so the strand
+    stays anchored without reading as a connection.
+  - Scene 2 stops the strand phase at `FATIGUE.timing.holdStart` (frame 300),
+    so the final second is fully still. Scene 3 starts from that exact phase
+    and keeps it through the freeze (`freezeEnd`), preserving the held beat.
+  - A glance's magnitude is derived from `(targetX - figureX) / LOOK.rangePx`;
+    `torsoPx`, `headPx`, `tiltDeg` and `leanDeg` are shared tuning values in
+    `src/config/comparison.ts`. The stick figure keeps its simple 6-line
+    construction; no new limbs, facial features or character styles.
+  - Scene 4's glance follows the dumbbell's actual position as it descends
+    from the left echo to the ground on the right. The dumbbell, the stones,
+    the wordmark and the overall focus layout are unchanged.
+  - No new elements, no new colours, no new sound, no script change.
 
 ```text
 ## DEC-XXX — Title

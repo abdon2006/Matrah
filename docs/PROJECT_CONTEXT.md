@@ -22,6 +22,13 @@ baseline.
 - 1080×1920 · 30 fps · 3255 frames · 108.50 s
 - Seven scenes plus an outro; config in `src/config/entKamWahed.ts`
 
+«المقارنة» is the newest build — see [DEC-018](DECISIONS.md). Four scenes, one
+thin-line stick figure, shared dark stage with ground line and ambient glow.
+
+- Composition: `Comparison`
+- 1080×1920 · 30 fps · 1320 frames · 44.00 s
+- Config in `src/config/comparison.ts`; look still awaiting owner review
+
 ## Current state
 
 The repository contains a working Remotion foundation and a completed

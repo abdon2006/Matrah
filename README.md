@@ -6,7 +6,7 @@ psychology, self-awareness and everyday human experience.
 - **Tagline:** حكايتنا واحدة
 - **Bio:** مساحة نفهم فيها نفسنا.
 - **Preserved baseline:** «ليه مبنتحركش؟» — *The Weight of Starting* · 45 s
-- **Current build:** «إنت كام واحد؟» · 108.5 s
+- **Current build:** «المقارنة» · 44 s (newest); «إنت كام واحد؟» · 108.5 s
 - **Format:** 1080×1920 · 30 fps · Egyptian Arabic
 - **Repository:** https://github.com/abdon2006/Matrah
 
@@ -76,6 +76,7 @@ The compositions are available at:
 ```text
 http://localhost:3030/MatrahReel     preserved cinematic baseline (45s)
 http://localhost:3030/EntKamWahed    «إنت كام واحد؟» (108.5s)
+http://localhost:3030/Comparison     «المقارنة» (44s)
 ```
 
 ## Commands
@@ -90,6 +91,7 @@ http://localhost:3030/EntKamWahed    «إنت كام واحد؟» (108.5s)
 | `npm run still` | Render a single still to `out/` |
 | `npm run render` | Render the full MP4 to `out/matrah-reel.mp4` |
 | `npm run render:ent` | Render «إنت كام واحد؟» to `out/ent-kam-wahed.mp4` |
+| `npm run render:comparison` | Render «المقارنة» to `out/comparison.mp4` |
 
 **Do not render the final MP4** until the visual system, storyboard, assets and
 audio are approved.
@@ -140,6 +142,37 @@ boot-time assertion fails if the scene durations do not add up to
 The visual design is still **awaiting owner review**; passing `npm run check`
 is not visual approval.
 
+### «المقارنة»
+
+`Comparison` is a ~44-second editorial film: four scenes, one thin-line stick
+figure on a shared dark stage (ground line, ambient glow, vignette). It is a
+separate composition and shares no timeline with the other two films.
+
+| Item | Value |
+| --- | --- |
+| ID | `Comparison` |
+| Resolution | 1080×1920 |
+| Frame rate | 30 fps |
+| Duration | 1320 frames (44.00 s) |
+| Config | `src/config/comparison.ts` |
+
+| # | Scene | Frames |
+| --- | --- | --- |
+| 01 | The Hook | 450 |
+| 02 | The Fatigue | 330 |
+| 03 | The Analysis | 240 |
+| 04 | The Choice | 300 |
+
+All copy, layout and timing live in the config file; the figure, strand and
+glyph geometry live in their components. The full voiceover script is stored
+there verbatim for the recording; only short approved fragments are rendered on
+screen. Scene durations are estimates until the voiceover is recorded (DEC-018).
+
+The film uses the official DEC-013 palette — Cream, Terracotta, Beige on Dark
+Gray — with semantic roles defined in `src/config/comparison.ts`. The
+shoulder-to-glyph lines are organic strands, and glances come from the upper
+body rather than the head alone (DEC-019).
+
 ## Repository structure
 
 ```text
@@ -162,7 +195,7 @@ is not visual approval.
 ├── reference/                local reference video (ignored by Git)
 ├── src/
 │   ├── Root.tsx              composition registration
-│   ├── compositions/         MatrahReel + EntKamWahed
+│   ├── compositions/         MatrahReel + EntKamWahed + Comparison
 │   ├── config/               timeline, theme, fonts, audio, assets
 │   ├── components/           reusable primitives
 │   ├── scenes/               one component per scene
