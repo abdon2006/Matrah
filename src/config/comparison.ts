@@ -108,6 +108,27 @@ export const STICK = {
 } as const;
 
 /* ------------------------------------------------------------------------- *
+ * Looking — shared head/torso response
+ *
+ * A glance is never a floating head: the upper body shifts a little with it
+ * and the lean relaxes slightly, so the posture agrees with the direction the
+ * head turns. Amounts are deliberately small; the stick figure stays simple.
+ * ------------------------------------------------------------------------- */
+
+export const LOOK = {
+  /** Horizontal distance from the figure that counts as a full turn. */
+  rangePx: 360,
+  /** Lateral shift of the shoulders over planted feet. */
+  torsoPx: 6,
+  /** Additional head-only shift for the same turn. */
+  headPx: 11,
+  /** Neck tilt in degrees at a full turn. */
+  tiltDeg: 3,
+  /** Lean relaxation at a full turn, so weight follows the look. */
+  leanDeg: 1.2,
+} as const;
+
+/* ------------------------------------------------------------------------- *
  * Copy
  *
  * `voiceover` is the script stored verbatim for the recording; it is never
@@ -207,7 +228,7 @@ export const HOOK = {
   echoHeight: 330,
   iconSize: 92,
   iconLift: 64,
-  glance: { shiftPx: 20, tiltDeg: 6, delay: 14, hold: 30 },
+  glance: { delay: 14, hold: 30 },
   timing: {
     captionIn: 34,
     captionDuration: 24,
@@ -239,7 +260,6 @@ export const FATIGUE = {
     { kind: 'plane', x: 996, y: 520, at: 156 },
   ] as readonly { readonly kind: IconKind; readonly x: number; readonly y: number; readonly at: number }[],
   ropeIconSize: 80,
-  ropeSag: 46,
   timing: {
     poseStart: 28,
     poseEnd: 258,
@@ -249,6 +269,8 @@ export const FATIGUE = {
     echoesOutDuration: 60,
     ropeDrawDuration: 46,
     tensionDuration: 96,
+    /** The strands stop flowing here, so the last second is fully still. */
+    holdStart: 300,
     captionIn: 30,
     captionDuration: 24,
     captionOut: 286,

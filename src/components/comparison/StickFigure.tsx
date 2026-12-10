@@ -10,6 +10,11 @@ export type StickPose = {
   readonly facing?: -1 | 1;
   /** Positive leans toward the facing direction, in degrees. */
   readonly leanDeg?: number;
+  /**
+   * Lateral shift of the upper body over planted feet, in pixels. Used with
+   * the head turn so a glance reads as a small torso turn, not a floating head.
+   */
+  readonly torsoShiftX?: number;
   readonly headTiltDeg?: number;
   /** Lateral head offset in pixels — the "looking toward" cue. */
   readonly headShiftX?: number;
@@ -47,6 +52,7 @@ export const stickJoints = (pose: StickPose): StickJoints => {
   const scale = height / STICK.height;
   const facing = pose.facing ?? -1;
   const leanDeg = pose.leanDeg ?? 0;
+  const torsoShiftX = pose.torsoShiftX ?? 0;
   const headTiltDeg = pose.headTiltDeg ?? 0;
   const headShiftX = pose.headShiftX ?? 0;
   const crouch = pose.crouch ?? 0;
@@ -64,7 +70,7 @@ export const stickJoints = (pose: StickPose): StickJoints => {
 
   const leanRad = leanDeg * DEG;
   const shoulder = {
-    x: hip.x + facing * Math.sin(leanRad) * torsoLength,
+    x: hip.x + facing * Math.sin(leanRad) * torsoLength + torsoShiftX,
     y: hip.y - Math.cos(leanRad) * torsoLength + crouch * 12 * scale,
   };
 

@@ -140,9 +140,9 @@ export const Scene02Fatigue: React.FC = () => {
           [0, 1],
           { ...clamp, easing: easeSoft },
         );
-        const sag =
-          FATIGUE.ropeSag * (1 - tension) +
-          Math.sin(frame * 0.09 + index * 1.7) * 2.2 * tension;
+        // The strands flow while the pressure builds, then settle completely
+        // for the held final second.
+        const flowTime = Math.min(frame, timing.holdStart) - rope.at;
 
         return (
           <div key={rope.kind}>
@@ -151,7 +151,9 @@ export const Scene02Fatigue: React.FC = () => {
               fromY={shoulder.y - 4}
               toX={rope.x}
               toY={rope.y}
-              sag={sag}
+              tension={tension}
+              time={flowTime}
+              seed={index}
               color={mixHex(PALETTE.secondary, PALETTE.tension, tension * 0.85)}
               progress={draw}
             />

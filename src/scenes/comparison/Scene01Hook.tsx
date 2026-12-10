@@ -7,6 +7,7 @@ import {
   CONTENT,
   HEADLINE,
   HOOK,
+  LOOK,
   PALETTE,
   STAGE,
   STICK,
@@ -74,19 +75,35 @@ export const Scene01Hook: React.FC = () => {
   const walkPhase = (travelled / STICK.strideCyclePx) * Math.PI;
   const effectiveWalk = Math.max(walkAmount, stepWalk);
 
-  let headShiftX = 0;
-  let headTiltDeg = 0;
+  // A glance follows the echo's real position relative to the figure, and the
+  // upper body shifts a little with the head so the posture stays believable.
+  let look = 0;
+  let weight = 0;
 
   for (const echo of HOOK.echoes) {
-    const sign = echo.x < figure.endX ? -1 : 1;
     const turn = glanceTurn(
       frame,
       echo.at + HOOK.glance.delay,
       HOOK.glance.hold,
     );
-    headShiftX += sign * HOOK.glance.shiftPx * turn;
-    headTiltDeg += -sign * HOOK.glance.tiltDeg * turn;
+
+    if (turn > 0) {
+      const relative = Math.max(
+        -1,
+        Math.min(1, (echo.x - mainX) / LOOK.rangePx),
+      );
+      look += relative * turn;
+      weight += turn;
+    }
   }
+
+  if (weight > 1) {
+    look /= weight;
+  }
+
+  const torsoShiftX = LOOK.torsoPx * look;
+  const headShiftX = LOOK.headPx * look;
+  const headTiltDeg = -LOOK.tiltDeg * look;
 
   const dim = interpolate(
     frame,
@@ -171,8 +188,10 @@ export const Scene01Hook: React.FC = () => {
         facing={-1}
         leanDeg={
           figure.standLean +
-          (figure.lean - figure.standLean) * effectiveWalk
+          (figure.lean - figure.standLean) * effectiveWalk -
+          LOOK.leanDeg * look
         }
+        torsoShiftX={torsoShiftX}
         headTiltDeg={headTiltDeg}
         headShiftX={headShiftX}
         walkPhase={walkPhase}

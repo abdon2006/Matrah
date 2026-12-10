@@ -10,16 +10,12 @@ import {
   FATIGUE,
   HEADLINE,
   HOOK,
+  LOOK,
   PALETTE,
   STAGE,
 } from '../../config/comparison';
 import { clamp, easeSoft } from '../../utils/animation';
 import { mixHex } from '../../utils/color';
-
-/** Sag the ropes carried at the exact end of scene 2 — the freeze holds it. */
-const frozenSag = (index: number): number => {
-  return Math.sin(329 * 0.09 + index * 1.7) * 2.2;
-};
 
 /**
  * Scene 03 — The Analysis (240f · ~8s)
@@ -50,6 +46,14 @@ export const Scene03Analysis: React.FC = () => {
 
   const turnLeft = turnWindow(timing.headLeftStart, timing.headLeftEnd);
   const turnRight = turnWindow(timing.headRightStart, timing.headRightEnd);
+
+  // The glance follows the real position of each echo instead of a hard-coded
+  // direction, and the upper body moves a little with it.
+  const lookAt = (x: number): number =>
+    Math.max(-1, Math.min(1, (x - HOOK.figure.stepToX) / LOOK.rangePx));
+  const look =
+    lookAt(ANALYSIS.pair[0].echoX) * turnLeft +
+    lookAt(ANALYSIS.pair[1].echoX) * turnRight;
 
   const captionAOpacity = interpolate(
     frame,
@@ -94,9 +98,14 @@ export const Scene03Analysis: React.FC = () => {
     x: HOOK.figure.stepToX,
     feetY: STAGE.groundY,
     facing: -1 as const,
-    leanDeg: FATIGUE.pose.lean + (ANALYSIS.pose.lean - FATIGUE.pose.lean) * release,
-    headTiltDeg: 8 + (3 - 8) * release + 4 * turnLeft - 4 * turnRight,
-    headShiftX: -16 * turnLeft + 16 * turnRight,
+    leanDeg:
+      FATIGUE.pose.lean -
+      LOOK.leanDeg * look +
+      (ANALYSIS.pose.lean - FATIGUE.pose.lean) * release,
+    torsoShiftX: LOOK.torsoPx * look,
+    headTiltDeg:
+      8 + (3 - 8) * release - LOOK.tiltDeg * look,
+    headShiftX: LOOK.headPx * look,
     crouch:
       FATIGUE.pose.crouch +
       (ANALYSIS.pose.crouch - FATIGUE.pose.crouch) * release,
@@ -167,10 +176,13 @@ export const Scene03Analysis: React.FC = () => {
           );
 
         const tensionNow = 1 - releaseP;
-        const sag =
-          frame < timing.freezeEnd
-            ? frozenSag(index)
-            : FATIGUE.ropeSag * releaseP + frozenSag(index) * (1 - releaseP);
+        // Phase continuity with scene 2: the strands were frozen at
+        // `holdStart`, so the first frame of this scene repeats that exact
+        // shape, and the held beat keeps it still.
+        const flowTime =
+          FATIGUE.timing.holdStart +
+          Math.max(0, frame - timing.freezeEnd) -
+          rope.at;
 
         const pairMember = ANALYSIS.pair[index];
         const isPair = pairMember !== undefined;
@@ -201,7 +213,9 @@ export const Scene03Analysis: React.FC = () => {
               fromY={shoulder.y - 4}
               toX={rope.x}
               toY={rope.y}
-              sag={sag}
+              tension={tensionNow}
+              time={flowTime}
+              seed={index}
               color={mixHex(
                 PALETTE.secondary,
                 PALETTE.tension,

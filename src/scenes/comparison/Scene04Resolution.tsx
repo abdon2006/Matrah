@@ -8,6 +8,7 @@ import {
   ANALYSIS,
   CONTENT,
   HEADLINE,
+  LOOK,
   MARK,
   PALETTE,
   RESOLUTION,
@@ -56,6 +57,20 @@ export const Scene04Resolution: React.FC = () => {
     frame,
     [timing.iconDescendStart, timing.iconDescendStart + timing.iconDescendDuration],
     [0, 1],
+    { ...clamp, easing: easeSoft },
+  );
+
+  // A small physical reaction: the upper body follows the dumbbell as it
+  // falls, then settles forward before the walk starts.
+  const glance = interpolate(
+    frame,
+    [
+      timing.iconDescendStart + 8,
+      timing.iconDescendStart + 26,
+      RESOLUTION.walk.start - 12,
+      RESOLUTION.walk.start,
+    ],
+    [0, 1, 1, 0],
     { ...clamp, easing: easeSoft },
   );
 
@@ -142,6 +157,12 @@ export const Scene04Resolution: React.FC = () => {
   const dumbbellY =
     dumbbellStart.y +
     (RESOLUTION.dumbbellLanding.y - dumbbellStart.y) * descend;
+
+  // The look is read from the glyph's real position: it starts on the left
+  // where the glyph lifts off, and ends to the right of the figure.
+  const look =
+    Math.max(-1, Math.min(1, ((dumbbellX - walkX) / LOOK.rangePx) * 1.4)) *
+    glance;
 
   const codeMember = ANALYSIS.pair[1];
   const pairColor = mixHex(PALETTE.secondary, PALETTE.cream, 0.7);
@@ -239,8 +260,14 @@ export const Scene04Resolution: React.FC = () => {
         x={walkX}
         feetY={STAGE.groundY}
         facing={-1}
-        leanDeg={ANALYSIS.pose.lean + (RESOLUTION.pose.lean - ANALYSIS.pose.lean) * recovery}
-        headTiltDeg={3 + (1 - 3) * recovery}
+        leanDeg={
+          ANALYSIS.pose.lean +
+          (RESOLUTION.pose.lean - ANALYSIS.pose.lean) * recovery -
+          LOOK.leanDeg * look
+        }
+        torsoShiftX={LOOK.torsoPx * look}
+        headTiltDeg={3 + (1 - 3) * recovery - LOOK.tiltDeg * look}
+        headShiftX={LOOK.headPx * look}
         crouch={
           ANALYSIS.pose.crouch +
           (RESOLUTION.pose.crouch - ANALYSIS.pose.crouch) * recovery
